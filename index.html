@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#008069">
+  <title>Pluz Energía · Simulador (demo)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="escenario">
+    <div class="celular">
+      <div class="notch"></div>
+      <div class="pantalla">
+        <div class="statusbar">
+          <span id="reloj">9:41</span>
+          <span class="statusbar-iconos">▂▄▆ 🔋</span>
+        </div>
+
+        <!-- Pantalla 1: Simular solicitud -->
+        <section class="vista vista-form activa" id="vistaForm">
+          <div class="form-cabecera">
+            <div class="form-logo">⚡</div>
+            <h1>Simular solicitud</h1>
+            <p>El cliente acaba de pedir su conexión en una oficina de Pluz Energía.</p>
+          </div>
+
+          <form id="formSolicitud" novalidate>
+            <label class="campo">
+              <span>Nombre</span>
+              <input type="text" id="inNombre" placeholder="Ej. María Quispe" autocomplete="off" maxlength="60">
+            </label>
+
+            <label class="campo">
+              <span>Celular</span>
+              <input type="tel" id="inCelular" placeholder="9XX XXX XXX" inputmode="numeric" autocomplete="off" maxlength="11">
+              <small class="error" id="errCelular"></small>
+            </label>
+
+            <label class="campo">
+              <span>Distrito</span>
+              <select id="inDistrito"></select>
+            </label>
+
+            <div class="direccion-preview" id="direccionPreview"></div>
+
+            <p class="error error-general" id="errGeneral"></p>
+
+            <button type="submit" class="btn-principal" id="btnSimular">Simular solicitud</button>
+          </form>
+
+          <p class="marca-demo">Simulador · demo</p>
+        </section>
+
+        <!-- Pantalla 2: Chat -->
+        <section class="vista vista-chat" id="vistaChat">
+          <div class="wa-cabecera">
+            <button class="wa-icono" id="btnVolver" aria-label="Volver">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 4l1.4 1.4L7.8 11H20v2H7.8l5.6 5.6L12 20l-8-8z"/></svg>
+            </button>
+            <div class="wa-avatar">⚡</div>
+            <div class="wa-titulo">
+              <div class="wa-nombre">
+                Pluz Energía
+                <svg class="verificado" viewBox="0 0 24 24" width="17" height="17" aria-label="Verificada">
+                  <path fill="#1d9bf0" d="M12 1.5l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/>
+                  <path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.8 12.3l2.8 2.8 5.6-5.8"/>
+                </svg>
+              </div>
+              <div class="wa-sub">Cuenta oficial verificada</div>
+            </div>
+            <button class="wa-icono" id="btnMas" aria-label="Más opciones">
+              <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+            </button>
+          </div>
+
+          <!-- Menú de presentador (escondido detrás de ⋮) -->
+          <div class="menu-presentador" id="menuPresentador" hidden>
+            <button type="button" data-accion="vispera">Recordatorio de víspera</button>
+            <button type="button" data-accion="saltar">Saltar al día de la visita</button>
+            <button type="button" data-accion="visita">Día de la visita</button>
+            <button type="button" data-accion="reset">Reiniciar demo</button>
+          </div>
+
+          <div class="wa-cuerpo" id="waCuerpo">
+            <div class="aviso" id="avisoChat" hidden></div>
+            <div class="chip-dia">Hoy</div>
+            <div id="listaMensajes"></div>
+            <div class="burbuja izq escribiendo" id="escribiendo" hidden>
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Menú adjuntar -->
+          <div class="menu-adjuntar" id="menuAdjuntar" hidden>
+            <button type="button" id="btnUbicacion"><span class="ico ico-ubi">📍</span>Ubicación</button>
+            <button type="button" id="btnFoto"><span class="ico ico-foto">🖼️</span>Foto</button>
+          </div>
+          <input type="file" id="inFoto" accept="image/*" hidden>
+
+          <!-- Galería de fotos -->
+          <div class="hoja-fondo" id="hojaGaleria" hidden>
+            <div class="hoja galeria" role="dialog" aria-label="Galería">
+              <div class="hoja-asa"></div>
+              <div class="galeria-cab">
+                <span>Galería</span>
+                <button type="button" class="galeria-cerrar" id="btnCerrarGaleria" aria-label="Cerrar">✕</button>
+              </div>
+              <div class="galeria-grid" id="galeriaGrid"></div>
+              <button type="button" class="galeria-subir" id="btnSubir">📁 Subir desde mi dispositivo</button>
+            </div>
+          </div>
+
+          <form class="wa-barra" id="formMensaje" autocomplete="off">
+            <div class="wa-input">
+              <input type="text" id="inMensaje" placeholder="Mensaje" enterkeyhint="send">
+              <button type="button" class="wa-clip" id="btnClip" aria-label="Adjuntar">📎</button>
+            </div>
+            <button type="submit" class="wa-enviar" id="btnEnviar" aria-label="Enviar">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3.4 20.4l17.5-7.5a1 1 0 000-1.8L3.4 3.6a1 1 0 00-1.4 1l.9 5.9 10.6 1.5-10.6 1.5-.9 5.9a1 1 0 001.4 1z"/></svg>
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
